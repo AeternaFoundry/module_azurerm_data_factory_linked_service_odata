@@ -14,6 +14,11 @@ Optional:
     - basic_authentication (block):
         - password (required)
         - username (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -28,6 +33,12 @@ EOT
     basic_authentication = optional(object({
       password = string
       username = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
